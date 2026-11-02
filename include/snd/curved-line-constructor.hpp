@@ -22,6 +22,7 @@ concept get_value_fn = requires(Fn fn, float x) {
 	{ fn(x) } -> std::convertible_to<float>;
 };
 
+inline
 auto fn_compare(float resolution) {
 	return [resolution](float y_01_beg, float y_01_at_x, float y_01_end, float x_01) {
 		auto linear = std::lerp(y_01_beg, y_01_end, x_01) * resolution;
@@ -30,6 +31,7 @@ auto fn_compare(float resolution) {
 	};
 }
 
+inline
 auto fn_builder_point_to_xy(float resolution) {
 	return [resolution](builder_point p) -> XY<float> {
 		return {
